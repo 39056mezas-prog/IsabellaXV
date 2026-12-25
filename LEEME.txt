@@ -32,7 +32,7 @@ TODO EN UNA SOLA HOJA (version A)
 La invitacion es una sola carta larga: se abre el sobre y se baja con el dedo
 de principio a fin, en este orden:
 
-  portada -> guarda la fecha -> donde y a que hora -> hotel -> programa
+  portada -> guarda la fecha -> donde y a que hora -> programa
   -> familia -> fotos -> confirmar -> cierre y regalo
 
 Los botones de la portada ("Confirmar asistencia" y "Como llegar") te llevan
@@ -41,8 +41,8 @@ de un salto a su parte.
 LA VISTA SE DETIENE EN CADA PARTE
 El dedo sigue mandando: se desliza igual de libre que antes, pero al soltar
 la carta se acomoda sola en la parte que sigue, con su adorno y su titulo
-arriba. Asi nadie se brinca el hotel o el programa sin verlos. Dentro de una
-parte larga (hotel, fotos) se baja normal, sin que nada jale de regreso.
+arriba. Asi nadie se brinca el programa sin verlos. Dentro de una
+parte larga (fotos) se baja normal, sin que nada jale de regreso.
 Cada parte ademas aparece con un suspiro al llegar.
 
 Si un invitado tiene activado "reducir movimiento" en su telefono, las paradas
@@ -95,18 +95,10 @@ antes: escribe su nombre y elige hasta CFG.maxPersonas personas.
 Si dejas invitados.js vacio, todos entran asi.
 
 
-LA HOJA DEL HOTEL
------------------
-Va despues de "Donde y a que hora". Los datos se editan en el bloque "hotel" dentro de CFG, al inicio del
-script de index.html: nombre, dir, tel, codigo, tarifa y la lista "detalles".
-Trae botones para llamar, copiar el codigo y abrir el mapa.
-Si ya no quieres esa parte, borra el bloque "hotel" completo de CFG: se
-quita sola.
-
-La imagen hotel-isabella.jpg es la misma informacion hecha tarjeta, con los
-colores y las letras de la invitacion, lista para mandar por WhatsApp.
-Sale de hotel-tarjeta.html: si cambias algo ahi, abre ese archivo en el
-navegador y toma captura de pantalla de la tarjeta.
+LA TARJETA DEL HOTEL (solo foraneos)
+------------------------------------
+La invitacion ya no trae hotel. La tarjeta hotel-isabella.jpg queda aparte
+para mandarla por WhatsApp solo a los foraneos. Sale de hotel-tarjeta.html.
 
 
 EL REGALO
@@ -140,7 +132,7 @@ DATOS QUE SE EDITAN (bloque CFG al inicio del script en index.html)
 ------------------------------------------------------------------
   fecha, fin (cierre del evento), confirmar (fecha limite para confirmar),
   padres, padrinos, chambelan, misa y recepcion (hora, lugar, direccion, mapa),
-  hotel, whatsapp, maxPersonas.
+  whatsapp, maxPersonas.
   Los botones "Como llegar" se arman solos con la direccion; si quieres un
   enlace exacto de Google Maps, pegalo en "mapa".
   "confirmar" esta en 2027-03-01: cambiala si quieres otra fecha, o dejala ""
