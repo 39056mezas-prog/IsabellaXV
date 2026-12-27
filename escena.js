@@ -174,7 +174,7 @@ let tx=[];
 function preparar(){medir();const dpr=Math.min(devicePixelRatio||1,2);
  if(gl){lente=Math.min(dpr,1.5)*esc;lienzo.width=Math.round(W*lente);lienzo.height=Math.round(H*lente);gl.viewport(0,0,lienzo.width,lienzo.height);
   tx.forEach(t=>gl.deleteTexture(t));const[A,E]=pintar(dpr),St=pintarEstrellas(dpr);tx=[textura(0,A,'tL'),textura(1,E,'tE'),textura(2,St,'tS')]}
- else{lienzo.hidden=true;let f=document.getElementById('plan-b');if(f)f.remove();const[A]=pintar(dpr);A.id='plan-b';A.style.cssText='position:absolute;left:0;top:'+(agua-LH)+'px;width:'+W+'px;height:'+LH+'px';caja.insertBefore(A,coche)}
+ else{lienzo.hidden=true;let f=document.getElementById('plan-b');if(f)f.remove();const[A]=pintar(dpr);A.id='plan-b';A.style.cssText='position:absolute;opacity:'+(W>H?1:.5)+';left:0;top:'+(agua-LH)+'px;width:'+W+'px;height:'+LH+'px';caja.insertBefore(A,coche)}
  constelaciones();
  if(coche){coche.style.width=(u*24).toFixed(1)+'px';coche.style.top=(agua-10*u-u*24*.86).toFixed(1)+'px'}
  sucio=true}
