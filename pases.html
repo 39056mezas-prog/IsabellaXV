@@ -38,18 +38,38 @@ button.b:active,a.b:active{transform:translateY(1px)}
 .ok{background:linear-gradient(180deg,#DFF3DC,#C6E8C0)!important}
 .err{margin-top:14px;padding:14px 16px;border:1.5px solid var(--err);border-radius:16px;background:#fff;color:var(--err);font-weight:700}
 .note{margin-top:22px;text-align:center;color:var(--ink-2);font-size:16px;font-style:italic}
+.g{display:grid;gap:12px}@media(min-width:640px){.g{grid-template-columns:2fr .7fr 1.3fr}}h3{font:700 24px/1.2 var(--serif);margin-bottom:10px}.falta{background:linear-gradient(180deg,#FFF6E2,#FCEBC8)}.av{margin-top:10px;font-weight:700}.av:empty,.err:empty{display:none}.m{color:var(--ink-2);font-size:17px}.si{color:#2F6B3A;font-weight:700;font-size:17px}button.b:disabled{opacity:.5;cursor:default}label.b{margin:0;position:relative}label.b input{position:absolute;inset:0;opacity:0;cursor:pointer;padding:0}
+label.b{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1.5px solid var(--gold);border-radius:999px;font:700 17px/1 var(--serif);background:linear-gradient(180deg,#FFFDF9,#F6F1E6)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
  <h1>Pases por familia</h1>
- <p>Aquí sale el enlace de cada familia, ya listo para mandar.</p>
+ <p>Esta lista vive solo en este aparato. A internet sube una copia cifrada.</p>
 </header>
+
+<form class="card" id="alta" novalidate>
+ <h3 id="altaT">Agregar familia</h3>
+ <div class="g"><div><label for="n">Nombre</label><input id="n" placeholder="Familia López Ruiz" autocomplete="off"></div>
+ <div><label for="p">Pases</label><input id="p" type="number" inputmode="numeric" min="1" max="12" value="4"></div>
+ <div><label for="t">WhatsApp (opcional)</label><input id="t" inputmode="tel" placeholder="612 123 4567" autocomplete="off"></div></div>
+ <p class="err" id="mal" role="alert"></p>
+ <div class="row"><button class="b go" type="submit" id="bAlta">Agregar</button></div>
+</form>
+
+<div class="card" id="pub">
+ <h3>Publicar la lista</h3><p id="pubT"></p>
+ <div class="row"><button class="b go" id="baja" type="button">Descargar invitados.js</button><button class="b" id="copia" type="button">Copiar el contenido</button></div>
+ <p class="av" id="av" role="status"></p>
+</div>
+
+<div class="tot" id="tot"></div>
+<div id="lista"></div>
 
 <div class="card">
  <label for="base">Dirección de la invitación</label>
- <input id="base" placeholder="https://tu-usuario.github.io/IsabellaXV/" autocomplete="off" spellcheck="false">
+ <input id="base" placeholder="https://www.misxvisabella.com.mx/" autocomplete="off" spellcheck="false">
  <small class="hint">Es el enlace donde subiste la invitación. Se guarda solo en este dispositivo.</small>
 </div>
 
@@ -59,49 +79,53 @@ button.b:active,a.b:active{transform:translateY(1px)}
  <small class="hint">Puedes cambiarlo. {familia} se cambia por el nombre, {pases} por el número de pases y {enlace} por su enlace.</small>
 </div>
 
-<div class="tot" id="tot"></div>
-<div id="lista"></div>
-<p class="note">Para agregar o cambiar familias, edita el archivo <b>invitados.js</b> y vuelve a subirlo.</p>
+<div class="card"><h3>Respaldo</h3><p>Guarda una copia por si cambias de teléfono. Trae nombres y números: no la subas a internet.</p>
+ <div class="row"><button class="b" id="resp" type="button">Guardar respaldo</button><label class="b">Abrir respaldo<input id="abre" type="file" accept=".json,application/json" aria-label="Abrir respaldo"></label></div></div>
 </div>
 
 <script src="invitados.js"></script>
+<script src="pases-cripto.js"></script>
 <script>
 const $=s=>document.querySelector(s);
-const LISTA=Array.isArray(window.INVITADOS)?window.INVITADOS:[];
-const DEF='¡Hola, {familia}! 💙\n\nCon mucho cariño les compartimos la invitación a los XV años de Isabella.\n\nSu invitación es para {pases} personas.\n\n{enlace}\n\nAbran el enlace para ver la invitación y confirmarnos. ¡Nos encantará tenerlos ahí!';
-function baseGuess(){const u=new URL(location.href);u.search='';u.hash='';return u.href.replace(/pases\.html?$/i,'')}
-const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
-const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-$('#base').value=get('xv-base',baseGuess());
-$('#msg').value=get('xv-msg',DEF);
-$('#base').addEventListener('input',()=>{set('xv-base',$('#base').value);render()});
-$('#msg').addEventListener('input',()=>{set('xv-msg',$('#msg').value);render()});
-
-function linkOf(c){let b=$('#base').value.trim();if(!b)b=baseGuess();if(!/\/$/.test(b)&&!/\.html?$/i.test(b))b+='/';return b+'?i='+encodeURIComponent(String(c).toLowerCase().trim())}
-function msgOf(f){return $('#msg').value.replace(/\{familia\}/g,f.n).replace(/\{pases\}/g,f.p).replace(/\{enlace\}/g,linkOf(f.c))}
-async function copy(txt,btn,txtOk){try{await navigator.clipboard.writeText(txt)}catch(e){const x=document.createElement('textarea');x.value=txt;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(_){}x.remove()}
- const o=btn.textContent;btn.textContent=txtOk;btn.classList.add('ok');clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1900)}
-
-function render(){const L=$('#lista');L.innerHTML='';
- const codes={},dup=[];
- LISTA.forEach(f=>{const c=String(f.c||'').toLowerCase().trim();if(codes[c])dup.push(c);codes[c]=1});
- const tp=LISTA.reduce((a,f)=>a+(parseInt(f.p,10)||0),0);
- $('#tot').innerHTML='<div><b>'+LISTA.length+'</b><span>familias</span></div><div><b>'+tp+'</b><span>pases en total</span></div>';
- if(!LISTA.length){L.innerHTML='<div class="err">La lista está vacía. Abre el archivo invitados.js y agrega a las familias.</div>';return}
- if(dup.length)L.insertAdjacentHTML('beforeend','<div class="err">Hay códigos repetidos en invitados.js: '+dup.join(', ')+'. Cada familia necesita un código distinto.</div>');
- LISTA.forEach(f=>{
-  const d=document.createElement('div');d.className='fam';
-  const h=document.createElement('h2');h.textContent=f.n||'(sin nombre)';
-  const p=document.createElement('div');p.className='p';const n=parseInt(f.p,10)||0;p.textContent=n===1?'1 pase':n+' pases';
-  const u=document.createElement('code');u.className='url';u.textContent=linkOf(f.c);
-  const r=document.createElement('div');r.className='row';
-  const b1=document.createElement('button');b1.className='b go';b1.type='button';b1.textContent='Copiar enlace';b1.onclick=()=>copy(linkOf(f.c),b1,'¡Copiado!');
-  const b2=document.createElement('button');b2.className='b';b2.type='button';b2.textContent='Copiar mensaje';b2.onclick=()=>copy(msgOf(f),b2,'¡Copiado!');
-  r.append(b1,b2);
-  const t=String(f.t||'').replace(/[^0-9]/g,'');
-  if(t){const a=document.createElement('a');a.className='b';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+t+'?text='+encodeURIComponent(msgOf(f));a.textContent='Enviar por WhatsApp';r.appendChild(a)}
-  const b3=document.createElement('a');b3.className='b';b3.target='_blank';b3.rel='noopener';b3.href=linkOf(f.c);b3.textContent='Ver cómo le llega';r.appendChild(b3);
-  d.append(h,p,u,r);L.appendChild(d)})}
+const DEF='¡Hola, {familia}! 💙\n\nCon mucho cariño les compartimos la invitación a los XV años de Isabella.\n\nSu invitación es para {pases}.\n\n{enlace}\n\nAbran el enlace para ver la invitación y confirmarnos. ¡Nos encantará tenerlos ahí!';
+const baseGuess=()=>location.href.replace(/[?#].*$/,'').replace(/pases(\.html?)?$/i,'');
+const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){$('#mal').textContent='Este navegador no deja guardar. Haz un respaldo antes de cerrar.'}};
+let F=[];try{F=JSON.parse(get('xv-familias','[]'))}catch(e){}
+const pub0=window.INVITADOS_SEGUROS||{lista:[]};
+$('#base').value=get('xv-base',baseGuess());$('#msg').value=get('xv-msg',DEF);
+$('#base').oninput=()=>{set('xv-base',$('#base').value);render()};$('#msg').oninput=()=>{set('xv-msg',$('#msg').value);render()};
+const personas=n=>n===1?'1 persona':n+' personas',huella=()=>JSON.stringify(F.map(f=>[f.c,f.n,f.p]).sort());
+function linkOf(c){let b=$('#base').value.trim()||baseGuess();if(!/\/$/.test(b)&&!/\.html?$/i.test(b))b+='/';return b+'?i='+encodeURIComponent(c)}
+const msgOf=f=>$('#msg').value.replace(/\{pases\} personas/g,()=>personas(f.p)).replace(/\{familia\}/g,()=>f.n).replace(/\{pases\}/g,()=>personas(f.p)).replace(/\{enlace\}/g,()=>linkOf(f.c));
+const tel=t=>{const d=String(t||'').replace(/\D/g,'');return d.length===10?'52'+d:d};
+async function copy(txt,btn){let ok=true;try{await navigator.clipboard.writeText(txt)}catch(e){const x=document.createElement('textarea');x.value=txt;document.body.appendChild(x);x.select();try{ok=document.execCommand('copy')}catch(_){ok=false}x.remove()}
+ if(btn){const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=ok?'¡Copiado!':'No se pudo copiar';btn.classList.toggle('ok',ok);clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1900)}return ok}
+const salva=()=>{set('xv-familias',JSON.stringify(F));render()},el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},bot=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=()=>f(b);return b};
+function render(){const L=$('#lista'),tp=F.reduce((a,f)=>a+f.p,0),falta=F.length&&huella()!==get('xv-publicado','');
+ $('#tot').innerHTML='<div><b>'+F.length+'</b><span>familias</span></div><div><b>'+tp+'</b><span>pases en total</span></div>';
+ $('#pub').classList.toggle('falta',!!falta);$('#baja').disabled=$('#copia').disabled=!F.length;
+ $('#pubT').textContent=!F.length?(pub0.lista.length?'La invitación ya tiene '+pub0.lista.length+' familias publicadas. Para verlas y editarlas aquí, toca «Abrir respaldo» (abajo) y elige familias-PRIVADO.json.':'Agrega familias y aquí saldrá el archivo para subir.'):falta?'Hay cambios sin publicar. Descarga invitados.js y súbelo a GitHub en lugar del anterior. Hasta entonces, los enlaces nuevos abren sin nombre ni pases.':'La última lista que descargaste ya tiene todos los cambios.';
+ L.replaceChildren(...F.map((f,i)=>{const d=el('div','fam'),r=el('div','row');d.append(el('h2','',f.n),el('div','p',f.p===1?'1 pase':f.p+' pases'));if(f.enviado)d.append(el('div','si','Enviada'));d.append(el('code','url',linkOf(f.c)));
+  if(tel(f.t)){const a=el('a','b go','Enviar por WhatsApp');a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+tel(f.t)+'?text='+encodeURIComponent(msgOf(f));a.onclick=()=>setTimeout(()=>{f.enviado=true;salva()},400);r.append(a)}
+  r.append(bot(tel(f.t)?'b':'b go','Copiar mensaje',b=>copy(msgOf(f),b)),bot('b','Copiar enlace',b=>copy(linkOf(f.c),b)));
+  const v=el('a','b','Ver cómo le llega');v.target='_blank';v.rel='noopener';v.href=linkOf(f.c);r.append(v,
+   bot('b','Editar',()=>{$('#n').value=f.n;$('#p').value=f.p;$('#t').value=f.t||'';$('#alta').dataset.i=i;$('#altaT').textContent='Editar familia';$('#bAlta').textContent='Guardar';$('#n').focus()}),
+   bot('b','Quitar',b=>{if(b.dataset.s){F.splice(i,1);delete $('#alta').dataset.i;$('#bAlta').textContent='Agregar';$('#altaT').textContent='Agregar familia';salva()}else{b.dataset.s=1;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete b.dataset.s;b.textContent='Quitar'},3000)}}));
+  d.append(r);return d}))}
+$('#alta').onsubmit=e=>{e.preventDefault();const a=$('#alta'),n=$('#n').value.trim(),p=parseInt($('#p').value,10),m=$('#mal');m.textContent=!n?'Falta el nombre de la familia.':!(p>=1&&p<=12)?'Los pases van de 1 a 12.':n.length>60?'El nombre es muy largo: máximo 60 letras.':'';if(m.textContent)return;
+ const d={n,p,t:$('#t').value.trim()};if(a.dataset.i!=null)Object.assign(F[a.dataset.i],d);else F.push({c:Pases.nuevoCodigo(n),enviado:false,...d});
+ delete a.dataset.i;$('#altaT').textContent='Agregar familia';$('#bAlta').textContent='Agregar';a.reset();salva()};
+/* si se van a perder familias ya publicadas, avisa antes */
+let avisado='';
+async function archivo(){const av=$('#av');if(!crypto.subtle){av.textContent='Abre esta página desde www.misxvisabella.com.mx para poder cifrar la lista.';return null}
+ av.textContent='Cifrando…';const S=await Pases.cifrar(F,pub0.sal),ids=new Set(S.lista.map(x=>x[0])),pierde=pub0.lista.filter(x=>!ids.has(x[0])).length;
+ if(pierde&&avisado!==huella()){avisado=huella();av.textContent='Ojo: '+(pierde===1?'1 familia ya publicada no está':pierde+' familias ya publicadas no están')+' en esta lista y su enlace dejaría de traer pase. Abre primero el respaldo. Si las quitaste a propósito, toca otra vez.';return null}
+ return'/* Lista de familias CIFRADA. No se edita a mano: se hace en pases.html y se vuelve a subir. */\nwindow.INVITADOS_SEGUROS='+JSON.stringify(S)+';\n'}
+const baja=(n,t,y)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:y}));a.download=n;document.body.append(a);a.click();a.remove()},listo=()=>{set('xv-publicado',huella());render()};
+$('#baja').onclick=async()=>{const t=await archivo();if(!t)return;baja('invitados.js',t,'text/javascript');listo();$('#av').textContent='Listo. Ahora súbelo a GitHub en lugar del anterior.'};
+$('#copia').onclick=async()=>{const t=await archivo();if(!t)return;const ok=await copy(t);if(ok)listo();$('#av').textContent=ok?'Copiado. Pégalo en invitados.js, en lugar de todo lo que tenía.':'No se pudo copiar. Usa el botón de descargar.'};
+$('#resp').onclick=()=>baja('familias-PRIVADO.json',JSON.stringify({tipo:'familias-xv',familias:F},null,1),'application/json');
+$('#abre').onchange=async e=>{const m=$('#mal');try{const d=JSON.parse(await e.target.files[0].text());if(d.tipo!=='familias-xv')throw 0;const ya=new Set(d.familias.map(f=>Pases.limpio(f.c)));F=[...d.familias.map(f=>({c:Pases.limpio(f.c),n:String(f.n),p:+f.p||1,t:f.t||'',enviado:!!f.enviado})),...F.filter(f=>!ya.has(f.c))];m.textContent='';salva()}catch(_){m.textContent='Ese archivo no es un respaldo de familias.'}e.target.value=''};
 render();
 </script>
 </body>

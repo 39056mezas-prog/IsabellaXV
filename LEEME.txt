@@ -7,8 +7,10 @@ QUE ARCHIVOS SUBIR
 Sube TODO al branch main, respetando la carpeta img:
 
   index.html          la invitacion (version A: una sola hoja)
-  invitados.js        la lista de familias y sus pases  <-- AQUI EDITAS LOS PASES
-  pases.html          la pagina donde ves el enlace de cada familia
+  invitados.js        la lista de familias, CIFRADA (se hace en pases.html)
+  pases.html          AQUI EDITAS LOS PASES y mandas los enlaces
+  pases-cripto.js     lo que cifra la lista
+  vercel.json         le dice a Google que no muestre la pagina
   musica.mp3          la cancion
   preview.jpg         la imagen que sale al compartir el enlace (WhatsApp, Facebook)
   hotel-isabella.jpg  la tarjeta del hotel para mandar por WhatsApp
@@ -67,22 +69,11 @@ LOS PASES DE CADA FAMILIA
 Cada familia entra con SU PROPIO ENLACE y solo puede confirmar hasta el numero
 de pases que le diste. Asi nadie invita gente de mas.
 
-1. Abre invitados.js y pon a tus familias. Cada renglon lleva:
-      c = el codigo que va en el enlace (sin acentos ni espacios)
-      n = el nombre que vera la familia
-      p = cuantos pases le das
-      t = su WhatsApp con clave de pais (opcional, para mandarselo de un toque)
-
-   Ejemplo:
-      { c: "garza", n: "Familia Garza Rendon", p: 4, t: "526121234567" },
-
-2. Sube invitados.js y abre pases.html en tu telefono o computadora.
-   Ahi sale, familia por familia: su enlace, un boton para copiarlo, otro para
-   copiar el mensaje completo y (si pusiste su WhatsApp) uno para mandarselo.
-   Arriba puedes cambiar el mensaje que acompana al enlace.
-
-3. El enlace de cada familia se ve asi:
-      https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/?i=garza
+1. Abre /pases.html en el sitio en vivo. La primera vez toca "Abrir respaldo" y elige
+   familias-PRIVADO.json (ese archivo NUNCA se sube aqui: trae nombres y telefonos).
+2. Agrega o edita familias, toca "Descargar invitados.js" y sube ese archivo en lugar
+   del anterior. Va cifrado: solo se abre con el enlace de cada familia.
+3. En la misma pagina mandas a cada quien su enlace. Se ve asi: ?i=garza-7k2mqd
 
 Lo que ve la familia: su nombre en la portada con sus pases, el nombre ya
 escrito en el formulario (no lo puede cambiar) y solo los botones de 1 a 4

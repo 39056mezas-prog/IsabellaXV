@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="description" content="Te invitamos a celebrar los XV años de Isabella · Sábado 20 de marzo de 2027 · La Paz, B.C.S.">
 <meta name="theme-color" content="#B8D4E8">
 <meta property="og:type" content="website">
@@ -461,6 +462,7 @@ html{scroll-snap-type:y proximity}
 </div>
 
 <script src="invitados.js"></script>
+<script src="pases-cripto.js"></script>
 <script>
 /* ===== DATOS DE LA INVITACIÓN (editar aquí cuando lleguen los datos) ===== */
 const CFG={nombre:"Isabella",corto:"Isabella",
@@ -480,11 +482,9 @@ const CFG={nombre:"Isabella",corto:"Isabella",
 /* fotos: HERO es la portada; GALERIA son las fotos de la sección "Así llega a sus XV" (números de foto 0 a 11) */
 const HERO=9,GALERIA=[3,4,1,11,6,10];
 /* ===== PASES: cada familia entra con su propio enlace (?i=codigo).
-   La lista de familias esta en el archivo invitados.js ===== */
-const LISTA=Array.isArray(window.INVITADOS)?window.INVITADOS:[];
+   La lista (invitados.js) va cifrada: solo se abre con el codigo del enlace. Se edita en pases.html ===== */
 const CODE=(new URLSearchParams(location.search).get("i")||"").toLowerCase().trim();
-const INV=CODE?(LISTA.find(x=>String(x.c||"").toLowerCase().trim()===CODE)||null):null;
-const PASES=INV?Math.max(1,Math.min(12,parseInt(INV.p,10)||1)):0;
+let INV=null,PASES=0;
 
 const $=s=>document.querySelector(s);
 const REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -540,13 +540,15 @@ names('#fPadres',CFG.padres);names('#fPadrinos',CFG.padrinos);names('#fCham',CFG
 /* ===== confirmar asistencia ===== */
 let asiste='',personas=0;
 const per=n=>n+' persona'+(n>1?'s':'');
-const TOPE=PASES||CFG.maxPersonas;
-{const g=$('#num');for(let n=1;n<=TOPE;n++){const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=n;b.dataset.n=n;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',per(n));g.appendChild(b)}
+function ponPase(){const TOPE=PASES||CFG.maxPersonas;
+{const g=$('#num');g.textContent='';for(let n=1;n<=TOPE;n++){const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=n;b.dataset.n=n;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',per(n));g.appendChild(b)}
  if(TOPE<5)g.style.gridTemplateColumns='repeat('+TOPE+',1fr)'}
 if(INV){const f=$('#fam');f.value=INV.n;f.readOnly=true;f.setAttribute('aria-readonly','true');
  $('#pase').hidden=false;$('#paseFam').textContent=INV.n;$('#pasePases').textContent=PASES==1?'1 pase':PASES+' pases';
  const nt=$('#pasesNota');nt.hidden=false;nt.textContent=PASES==1?'Tu invitación es para 1 persona.':'Tu invitación es para '+PASES+' personas.';
- if(PASES==1){personas=1;const b1=$('#num .opt');if(b1)b1.setAttribute('aria-pressed','true')}}
+ if(PASES==1){personas=1;const b1=$('#num .opt');if(b1)b1.setAttribute('aria-pressed','true')}}}
+ponPase();
+if(CODE)Pases.abrir(CODE,window.INVITADOS_SEGUROS).then(f=>{if(!f)return;INV={c:CODE,n:f.n,p:f.p};PASES=Math.max(1,Math.min(12,parseInt(f.p,10)||1));ponPase()}).catch(()=>{});
 const note=t=>{$('#rsvpNote').textContent=t};
 const bad=(el,on)=>on?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid');
 const press=(grp,b)=>grp.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));
