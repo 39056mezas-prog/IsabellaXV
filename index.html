@@ -27,7 +27,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <script>
 /* sobre: la primera vez se abre con el sello; si ya lo abrió antes, entra directo (agrega ?sobre al enlace para verlo otra vez) */
-(function(){var h=document.documentElement,back=false;try{back=!!localStorage.getItem('xv-open')&&!/[?&]sobre\b/.test(location.search)}catch(e){}h.classList.add(back?'skip':'env')})();
+/* siempre empieza en el sobre: ese toque es el que le da permiso al telefono de tocar la musica */
+document.documentElement.classList.add('env');
 </script>
 <style>
 /* ===== COLORES =====
@@ -578,8 +579,8 @@ function showDone(fam,v,n){const yes=v.startsWith('Sí'),wa=!!CFG.whatsapp;
 $('#redo').onclick=()=>{$('#done').hidden=true;$('#rs').hidden=false;$('#h-rsvp').hidden=false;$('#due').hidden=!CFG.confirmar;$('#fam').focus()};
 
 /* ===== MÚSICA (archivo local) Y SONIDOS ===== */
-let AC=null,master=null,muted=false,el=null,mg=null,musicOn=false;
-const WA=/^https?:/.test(location.protocol),VOL=.5,FADE=7;
+let AC=null,master=null,muted=false,el=null,musicOn=false;
+const VOL=.6,FADE=1.5;
 const hz=m=>440*Math.pow(2,(m-69)/12);
 function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
  master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);
@@ -600,14 +601,11 @@ const PENT=[84,86,88,91,93,96];
 function sparkle(t,n=6,v=.12){for(let k=0;k<n;k++)bell(PENT[k%6]+(k>5?12:0),t+k*.07,v,1.1)}
 /* la música entra con fundido al abrir el sobre, o con el primer toque si ya se había abierto antes */
 function fadeIn(){if(musicOn)return;musicOn=true;
- if(mg){const n=AC.currentTime;mg.gain.cancelScheduledValues(n);mg.gain.setValueAtTime(0,n);mg.gain.linearRampToValueAtTime(VOL,n+FADE)}
- else{const t0=performance.now(),f=()=>{const k=Math.min(1,(performance.now()-t0)/(FADE*1000));el.volume=VOL*k;if(k<1)requestAnimationFrame(f)};f()}}
-function audibleNow(){if(!muted&&(!mg||(AC&&AC.state=='running')))fadeIn()}
-function setupMusic(){if(!CFG.musica||el)return;el=new Audio(CFG.musica);el.loop=true;el.preload='auto';el.muted=true;
- if(WA&&AC){try{const src=AC.createMediaElementSource(el);mg=AC.createGain();mg.gain.value=0;src.connect(mg);mg.connect(AC.destination)}catch(e){mg=null}}
- if(!mg)el.volume=0;
- if(AC)AC.onstatechange=()=>{if(AC.state=='running'&&el&&!el.paused&&!el.muted)audibleNow()}}
-function musicGo(force){try{if(muted||(!force&&!document.body.classList.contains('open')))return;if(!el){initAudio();setupMusic();if(!el)return}if(AC&&AC.state=='suspended')AC.resume().catch(()=>{});el.muted=false;if(el.paused)el.play().then(audibleNow).catch(()=>{});else audibleNow()}catch(e){}}
+ const t0=performance.now(),f=()=>{const k=Math.min(1,(performance.now()-t0)/(FADE*1000));el.volume=VOL*(.35+.65*k);if(k<1)requestAnimationFrame(f)};f()}
+/* la música va directo por <audio>, sin AudioContext: así suena desde el primer toque también en iPhone */
+function setupMusic(){if(!CFG.musica||el)return;el=new Audio(CFG.musica);el.loop=true;el.preload='auto';el.volume=VOL*.35}
+function musicGo(force){try{if(muted||(!force&&!document.body.classList.contains('open')))return;setupMusic();if(!el)return;el.muted=false;if(el.paused)el.play().then(fadeIn).catch(()=>{});else fadeIn()}catch(e){}}
+setupMusic(); /* se descarga mientras se ve el sobre, para que entre al instante */
 ['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#snd'))return;musicGo()},{passive:true}));
 const sndUI=()=>{const b=$('#snd');b.classList.toggle('off',muted);b.setAttribute('aria-pressed',!muted);b.querySelector('span').textContent=muted?'Sin música':'Música';b.setAttribute('aria-label',muted?'Música apagada. Toca para escucharla':'Música encendida. Toca para silenciarla')};
 $('#snd').onclick=()=>{
@@ -665,7 +663,8 @@ if(viaEnv)inv.inert=true;
 function openEnv(){if(document.body.classList.contains('open'))return;
  document.body.classList.add('open');
  try{localStorage.setItem('xv-open','1')}catch(e){}
- try{initAudio();setupMusic();musicGo();if(AC){const n=AC.currentTime;paper(n+.05,.5,.26,700,3000);sparkle(n+.25,6,.1)}}catch(e){}
+ musicGo();
+ try{initAudio();if(AC){const n=AC.currentTime;paper(n+.05,.5,.26,700,3000);sparkle(n+.25,6,.1)}}catch(e){}
  try{const r=$('#seal').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,34,170)}catch(e){}
  inv.inert=false;env.inert=true;scrollTo(0,0);
  $('#inkName').classList.add('go');

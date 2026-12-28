@@ -142,14 +142,13 @@ Confirmaciones: se guardan en tu Google Sheet (campo "sheetUrl") y el invitado
 tambien envia un WhatsApp al 638 110 8993 cuando toca "Enviar". La invitacion
 le recuerda que falta ese paso.
 
-Musica: empieza con fundido al abrir el sobre (nunca suena sola al cargar).
+Musica: empieza al tocar "Abrir invitacion" (nunca suena sola al cargar).
 El boton "Musica" (arriba a la derecha) la apaga o la vuelve a prender.
-Volumen y fundido: busca VOL=.5 (0 a 1) y FADE=7 (segundos).
+Volumen y fundido: busca VOL=.6 (0 a 1) y FADE=1.5 (segundos).
 
-Sobre: la primera vez aparece el sobre con un boton grande "Abrir invitacion"
-(tambien se puede tocar el sello). Si el invitado vuelve a entrar, pasa directo
-a la invitacion. Para ver el sobre otra vez agrega ?sobre al final del enlace
-(y si tiene pases: ?i=garza&sobre).
+Sobre: aparece siempre que se abre la invitacion, con un boton grande
+"Abrir invitacion". Ese toque es el que deja sonar la musica: los telefonos no
+permiten musica sin que la persona toque algo primero.
 Para volver a guardar la carta en el sobre: boton "Sobre" (arriba) o
 "Guardar en el sobre" (al final de la invitacion).
 
