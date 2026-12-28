@@ -1,2 +1,34 @@
-/* Lista de familias CIFRADA. No se edita a mano: se hace en pases.html y se vuelve a subir. */
-window.INVITADOS_SEGUROS={"v":1,"sal":"QmJKvuFBLP/BVmZO","lista":[["76b084185bf0419cbfdc7d60363dde8b","fKHeEHafnkEEFnl/","WXt/x/Z5U/InPi10FtaiSWRi1F/HoscMEmHupB3QozDCatSmF7ysRfQRfZzrXdT4fyUVqy06VAa08iuXIQD0gq6toXllKAG9HBhcurKnPI2mQIn/cfIctTsren4EcFqcnPSDGwBPHsMe9nzVvmfJvhk="],["76b68279dd67c172aabefd6bf243157c","F+XcVfQb6DxUl+Eb","3f3EmzDMhaiS58HUd2VAV65Yq/MEJn4Y1OmgMQIrhzkq/Qe7TyFe1sC/s6ajn1SP7GjJDjBK02+TbJqs9+ScjBPAgQmfZrk8XDMZ9GWnbdEvLLXGKG8FvkCynV5MOyySikGbDfUZBi6peQEw5zn9yRA="]]};
+/* =========================================================================
+   LISTA DE INVITADOS Y SUS PASES
+   =========================================================================
+
+   Cada familia lleva su propio enlace. Al abrirlo ve su nombre en la
+   invitacion y solo puede confirmar hasta el numero de pases que le diste.
+
+   Cada renglon tiene tres datos:
+
+     c : el codigo que va en el enlace. Sin acentos, sin espacios, sin enies.
+         Ejemplo: "garza"  ->  el enlace termina en  ?i=garza
+     n : el nombre que vera la familia. Aqui si van acentos.
+     p : cuantos pases le das a esa familia (un numero).
+     t : OPCIONAL. Su WhatsApp con clave de pais, solo numeros.
+         Ejemplo: "526121234567". Sirve para mandarle la invitacion
+         con un toque desde la pagina pases.html. Si no lo tienes, borra
+         esa parte o dejala como "".
+
+   Para agregar una familia, copia un renglon completo y cambia los datos.
+   Cada renglon termina con coma. Cuida que las comillas queden cerradas.
+
+   Para ver todos los enlaces ya hechos, abre pases.html en el navegador.
+
+   Si dejas esta lista vacia, la invitacion funciona como siempre: el
+   invitado escribe su nombre y elige cuantas personas vienen.
+   ========================================================================= */
+
+window.INVITADOS = [
+
+  { c: "aguilar",  n: "Familia Aguilar Pérez",  p: 5, t: "" },
+  { c: "garza",    n: "Familia Garza Rendón",   p: 4, t: "" },
+  { c: "ejemplo",  n: "Familia Ejemplo",        p: 2, t: "" },
+
+];
