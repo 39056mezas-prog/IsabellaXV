@@ -1,161 +1,30 @@
 INVITACION XV - ISABELLA
-========================
-VERSION A: una sola hoja que se baja con el dedo.
+En vivo: https://www.misxvisabella.com.mx/   (Vercel publica lo que llega a la rama main)
 
-QUE ARCHIVOS SUBIR
-------------------
-Sube TODO al branch main, respetando la carpeta img:
+QUE HAY AQUI
+  index.html        la invitacion. Los DATOS estan casi al final: busca "DATOS DE LA INVITACION"
+  estilo.css        colores, papel, animaciones
+  escena.js         el cielo, el mar, el castillo y la carroza
+  invitacion.js     sobre, musica, fotos, confirmacion
+  pases.html        AQUI EDITAS LOS PASES y mandas los enlaces (usa pases-cripto.js)
+  invitados.js      la lista de familias, CIFRADA (sale de pases.html)
+  fotos/ letras/ papel/   fotos, tipos de letra y textura del papel
+  musica.mp3        la cancion
+  preview.jpg       la foto que sale en WhatsApp
+  hotel-isabella.jpg  tarjeta aparte para foraneos (la invitacion no lleva hotel)
+  vercel.json       le dice a Google que no muestre la pagina
+Sube TODO, con sus carpetas. NUNCA subas familias-PRIVADO.json: trae nombres y telefonos.
 
-  index.html          la invitacion (version A: una sola hoja)
-  invitados.js        la lista de familias, CIFRADA (se hace en pases.html)
-  pases.html          AQUI EDITAS LOS PASES y mandas los enlaces
-  pases-cripto.js     lo que cifra la lista
-  vercel.json         le dice a Google que no muestre la pagina
-  musica.mp3          la cancion
-  preview.jpg         la imagen que sale al compartir el enlace (WhatsApp, Facebook)
-  hotel-isabella.jpg  la tarjeta del hotel para mandar por WhatsApp
-  hotel-tarjeta.html  de donde sale esa tarjeta (por si quieres cambiarle algo)
-  img/                carpeta con el fondo en alta resolucion (8 archivos)
+FAMILIAS
+1. Abre /pases.html en el sitio en vivo. La primera vez: "Abrir respaldo" con familias-PRIVADO.json.
+2. Agrega familias, toca "Descargar invitados.js" y sube ese archivo en lugar del anterior.
+3. Ahi mismo mandas a cada quien su enlace.
 
-Activa GitHub Pages (Settings > Pages > Deploy from branch > main / root).
-Tu enlace sera https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/
-Prueba la musica desde ese enlace (no abriendo el archivo con doble clic).
+PROBAR
+  ?ahora=2027-03-20T15:00    asi se vera el dia del evento
+  ?ahora=2027-03-22T12:00    asi se vera despues
 
-ANTES DE ENVIAR EL ENLACE: VISTA PREVIA EN WHATSAPP (obligatorio)
-WhatsApp y Facebook necesitan la direccion COMPLETA de la imagen.
-En index.html busca este texto (aparece 3 veces, al inicio del archivo):
-    https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/
-y reemplazalo por tu enlace real. Sube el archivo de nuevo. Si WhatsApp sigue
-mostrando la vista anterior, es cache: prueba con el enlace + ?v=2 al final.
+ACCESIBILIDAD: boton de pausa arriba a la izquierda; respeta "reducir movimiento" del telefono;
+todo se puede usar con teclado y lector de pantalla.
 
-
-TODO EN UNA SOLA HOJA (version A)
----------------------------------
-La invitacion es una sola carta larga: se abre el sobre y se baja con el dedo
-de principio a fin, en este orden:
-
-  portada -> guarda la fecha -> donde y a que hora -> programa
-  -> familia -> fotos -> confirmar -> cierre y regalo
-
-Los botones de la portada ("Confirmar asistencia" y "Como llegar") te llevan
-de un salto a su parte.
-
-LA VISTA SE DETIENE EN CADA PARTE
-El dedo sigue mandando: se desliza igual de libre que antes, pero al soltar
-la carta se acomoda sola en la parte que sigue, con su adorno y su titulo
-arriba. Asi nadie se brinca el programa sin verlos. Dentro de una
-parte larga (fotos) se baja normal, sin que nada jale de regreso.
-Cada parte ademas aparece con un suspiro al llegar.
-
-Si un invitado tiene activado "reducir movimiento" en su telefono, las paradas
-y las apariciones se apagan solas y queda el scroll libre de siempre.
-
-Esto se controla con una sola linea del <style> (busca "LA VISTA SE DETIENE"):
-  html{scroll-snap-type:y proximity}
-  - proximity = se acomoda si sueltas cerca de una parte (es lo que trae).
-  - mandatory = obliga a parar en cada parte, mas estricto.
-  - none      = scroll libre, como estaba antes.
-Y en la linea de abajo, scroll-snap-stop:always es lo que evita que un
-deslizon rapido se brinque partes; cambialo a normal si quieres que se pueda
-pasar de largo.
-Para quitar una parte: borra su <section class="part" id="..."> completa.
-
-Si prefieres que la invitacion pase de hoja en hoja con un boton, usa el otro
-archivo que te mandamos: la version B.
-
-
-LOS PASES DE CADA FAMILIA
--------------------------
-Cada familia entra con SU PROPIO ENLACE y solo puede confirmar hasta el numero
-de pases que le diste. Asi nadie invita gente de mas.
-
-1. Abre /pases.html en el sitio en vivo. La primera vez toca "Abrir respaldo" y elige
-   familias-PRIVADO.json (ese archivo NUNCA se sube aqui: trae nombres y telefonos).
-2. Agrega o edita familias, toca "Descargar invitados.js" y sube ese archivo en lugar
-   del anterior. Va cifrado: solo se abre con el enlace de cada familia.
-3. En la misma pagina mandas a cada quien su enlace. Se ve asi: ?i=garza-7k2mqd
-
-Lo que ve la familia: su nombre en la portada con sus pases, el nombre ya
-escrito en el formulario (no lo puede cambiar) y solo los botones de 1 a 4
-personas. En tu Google Sheet llegan ademas dos columnas nuevas: "pases"
-(cuantos le diste) y "codigo" (cual familia es). El mensaje de WhatsApp que
-te manda el invitado tambien trae esos datos.
-
-Si alguien entra al enlace general (sin ?i=), la invitacion funciona como
-antes: escribe su nombre y elige hasta CFG.maxPersonas personas.
-Si dejas invitados.js vacio, todos entran asi.
-
-
-LA TARJETA DEL HOTEL (solo foraneos)
-------------------------------------
-La invitacion ya no trae hotel. La tarjeta hotel-isabella.jpg queda aparte
-para mandarla por WhatsApp solo a los foraneos. Sale de hotel-tarjeta.html.
-
-
-EL REGALO
----------
-Hasta el final: "Se agradece su regalo en efectivo."
-Para cambiar ese texto busca la palabra "regalo" en index.html, en el bloque
-<div class="regalo">.
-
-
-LAS FOTOS SE VEN EN GRANDE
---------------------------
-En la parte de fotos se tocan las fotos y se abren a pantalla completa. Ahi se pasa de
-una a otra deslizando el dedo o con las flechas, y se sale tocando afuera de la
-foto, la X de arriba o la tecla Esc. La foto de la portada tambien se puede
-tocar.
-
-Las fotos se eligen en GALERIA=[3,4,1,11,6,10] al inicio del script (numeros de
-foto del 0 al 11). La portada es HERO=9.
-
-
-EL FONDO EN ALTA RESOLUCION
----------------------------
-El cielo con el castillo y la carroza ahora viven en la carpeta img/ en varios
-tamanos. El telefono baja el chico y una pantalla grande o una TV 4K baja el
-grande, asi que ya no se ve pixeleado. Si subes el index.html SIN la carpeta
-img, el fondo se ve como un degradado azul limpio (no se rompe, pero se pierden
-el castillo y la carroza).
-
-
-DATOS QUE SE EDITAN (bloque CFG al inicio del script en index.html)
-------------------------------------------------------------------
-  fecha, fin (cierre del evento), confirmar (fecha limite para confirmar),
-  padres, padrinos, chambelan, misa y recepcion (hora, lugar, direccion, mapa),
-  whatsapp, maxPersonas.
-  Los botones "Como llegar" se arman solos con la direccion; si quieres un
-  enlace exacto de Google Maps, pegalo en "mapa".
-  "confirmar" esta en 2027-03-01: cambiala si quieres otra fecha, o dejala ""
-  para no mostrar fecha limite.
-
-Confirmaciones: se guardan en tu Google Sheet (campo "sheetUrl") y el invitado
-tambien envia un WhatsApp al 638 110 8993 cuando toca "Enviar". La invitacion
-le recuerda que falta ese paso.
-
-Musica: empieza al tocar "Abrir invitacion" (nunca suena sola al cargar).
-El boton "Musica" (arriba a la derecha) la apaga o la vuelve a prender.
-Volumen y fundido: busca VOL=.6 (0 a 1) y FADE=1.5 (segundos).
-
-Sobre: aparece siempre que se abre la invitacion, con un boton grande
-"Abrir invitacion". Ese toque es el que deja sonar la musica: los telefonos no
-permiten musica sin que la persona toque algo primero.
-Para volver a guardar la carta en el sobre: boton "Sobre" (arriba) o
-"Guardar en el sobre" (al final de la invitacion).
-
-Fondo magico: estrellitas que titilan, polvo de hada, una estrella fugaz de vez
-en cuando y la carroza flotando con su estela. Si el telefono tiene activado
-"reducir movimiento", el fondo se queda quieto.
-
-Colores (bloque :root al inicio del <style>):
-  --powder #B8D4E8, --baby #D3E7F6, --ivory #F5F0E6, --gold #C29B52,
-  --ink #26364A (azul medianoche, solo texto).
-  Botones principales: saten azul como los monos del vestido, con costura de
-  perlas blancas y filo de oro (--satin-hi #D4E8FA, --satin #93BEE8,
-  --satin-lo #7FAEDF).
-  Botones secundarios: cartulina marfil, el mismo papel del sobre, con costura
-  dorada.
-  --gold-ink #7A5520 es el oro oscuro, solo para TEXTO sobre fondos claros.
-
-Despues del evento la invitacion cambia sola: la cuenta regresiva dice
-"Gracias por acompanarnos" y se cierra el formulario de confirmacion.
+Letras: Pinyon Script y Cormorant Garamond (SIL OFL).

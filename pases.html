@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Pases por familia · XV de Isabella</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Pinyon Script';src:url(letras/pinyon.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-weight:300 700;src:url(letras/cormorant.woff2) format('woff2')}
 :root{--powder:#B8D4E8;--baby:#D3E7F6;--ivory:#F5F0E6;--cream:#FAF7F0;--gold:#C29B52;--gold-lt:#E2CE98;--ink:#26364A;--gold-ink:#7A5520;--ink-2:#46586D;--err:#9C3B2A;
 --satin-hi:#D4E8FA;--satin:#93BEE8;--satin-lo:#7FAEDF;
 --script:'Pinyon Script','Snell Roundhand',cursive;--serif:'Cormorant Garamond',Georgia,serif}
@@ -21,7 +20,7 @@ header p{margin-top:4px;color:var(--ink-2);font-style:italic}
 .card::after{content:"";display:block}
 label{display:block;margin-bottom:6px;font-weight:700}
 small.hint{display:block;margin-top:6px;color:var(--ink-2);font-style:italic;font-size:16px}
-input,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--gold);border-radius:14px;background:#fff;color:var(--ink);font:600 17px/1.35 var(--serif)}
+input,textarea{width:100%;padding:12px 14px;border:1.5px solid #96732F;border-radius:14px;background:#fff;color:var(--ink);font:600 17px/1.35 var(--serif)}
 textarea{min-height:120px;resize:vertical}
 .tot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 .tot div{padding:10px 18px;border:1.5px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,#EEF6FD,var(--baby));text-align:center;min-width:120px}
@@ -32,25 +31,28 @@ textarea{min-height:120px;resize:vertical}
 .fam .p{font:400 26px/1 var(--script);color:var(--gold-ink);margin-top:2px}
 .fam .url{display:block;margin-top:8px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid rgba(194,155,82,.5);font:600 15px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;color:var(--ink-2)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-button.b,a.b{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:48px;padding:0 16px;border:1.5px solid var(--gold);border-radius:999px;font:700 17px/1 var(--serif);color:var(--ink);text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#FFFDF9,#F6F1E6);box-shadow:inset 0 1px 0 #fff,0 .3em .6em -.4em rgba(38,54,74,.5)}
+button.b,a.b{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:48px;padding:0 16px;border:1.5px solid #96732F;border-radius:999px;font:700 17px/1 var(--serif);color:var(--ink);text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#FFFDF9,#F6F1E6);box-shadow:inset 0 1px 0 #fff,0 .3em .6em -.4em rgba(38,54,74,.5)}
 button.b.go,a.b.go{background:linear-gradient(180deg,var(--satin-hi),var(--satin) 46%,var(--satin-lo))}
 button.b:active,a.b:active{transform:translateY(1px)}
 .ok{background:linear-gradient(180deg,#DFF3DC,#C6E8C0)!important}
 .err{margin-top:14px;padding:14px 16px;border:1.5px solid var(--err);border-radius:16px;background:#fff;color:var(--err);font-weight:700}
 .note{margin-top:22px;text-align:center;color:var(--ink-2);font-size:16px;font-style:italic}
-.g{display:grid;gap:12px}@media(min-width:640px){.g{grid-template-columns:2fr .7fr 1.3fr}}h3{font:700 24px/1.2 var(--serif);margin-bottom:10px}.falta{background:linear-gradient(180deg,#FFF6E2,#FCEBC8)}.av{margin-top:10px;font-weight:700}.av:empty,.err:empty{display:none}.m{color:var(--ink-2);font-size:17px}.si{color:#2F6B3A;font-weight:700;font-size:17px}button.b:disabled{opacity:.5;cursor:default}label.b{margin:0;position:relative}label.b input{position:absolute;inset:0;opacity:0;cursor:pointer;padding:0}
-label.b{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1.5px solid var(--gold);border-radius:999px;font:700 17px/1 var(--serif);background:linear-gradient(180deg,#FFFDF9,#F6F1E6)}
+.g{display:grid;gap:12px}@media(min-width:640px){.g{grid-template-columns:2fr .7fr 1.3fr}}.card h2{font:700 24px/1.2 var(--serif);margin-bottom:10px}.falta{background:linear-gradient(180deg,#FFF6E2,#FCEBC8)}.av{margin-top:10px;font-weight:700}.av:empty,.err:empty{display:none}.m{color:var(--ink-2);font-size:17px}.si{color:#2F6B3A;font-weight:700;font-size:17px}button.b:disabled{opacity:.5;cursor:default}label.b{margin:0;position:relative}label.b input{position:absolute;inset:0;opacity:0;cursor:pointer;padding:0}
+label.b{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1.5px solid #96732F;border-radius:999px;font:700 17px/1 var(--serif);background:linear-gradient(180deg,#FFFDF9,#F6F1E6)}
+:focus-visible,label.b:focus-within{outline:3px solid var(--gold-ink);outline-offset:3px}
+[aria-invalid=true]{border-color:var(--err)}
+header p{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 <header>
  <h1>Pases por familia</h1>
  <p>Esta lista vive solo en este aparato. A internet sube una copia cifrada.</p>
 </header>
 
 <form class="card" id="alta" novalidate>
- <h3 id="altaT">Agregar familia</h3>
+ <h2 id="altaT">Agregar familia</h2>
  <div class="g"><div><label for="n">Nombre</label><input id="n" placeholder="Familia López Ruiz" autocomplete="off"></div>
  <div><label for="p">Pases</label><input id="p" type="number" inputmode="numeric" min="1" max="12" value="4"></div>
  <div><label for="t">WhatsApp (opcional)</label><input id="t" inputmode="tel" placeholder="612 123 4567" autocomplete="off"></div></div>
@@ -59,7 +61,7 @@ label.b{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;bo
 </form>
 
 <div class="card" id="pub">
- <h3>Publicar la lista</h3><p id="pubT"></p>
+ <h2>Publicar la lista</h2><p id="pubT"></p>
  <div class="row"><button class="b go" id="baja" type="button">Descargar invitados.js</button><button class="b" id="copia" type="button">Copiar el contenido</button></div>
  <p class="av" id="av" role="status"></p>
 </div>
@@ -79,9 +81,9 @@ label.b{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;bo
  <small class="hint">Puedes cambiarlo. {familia} se cambia por el nombre, {pases} por el número de pases y {enlace} por su enlace.</small>
 </div>
 
-<div class="card"><h3>Respaldo</h3><p>Guarda una copia por si cambias de teléfono. Trae nombres y números: no la subas a internet.</p>
+<div class="card"><h2>Respaldo</h2><p>Guarda una copia por si cambias de teléfono. Trae nombres y números: no la subas a internet.</p>
  <div class="row"><button class="b" id="resp" type="button">Guardar respaldo</button><label class="b">Abrir respaldo<input id="abre" type="file" accept=".json,application/json" aria-label="Abrir respaldo"></label></div></div>
-</div>
+</main>
 
 <script src="invitados.js"></script>
 <script src="pases-cripto.js"></script>
@@ -110,9 +112,9 @@ function render(){const L=$('#lista'),tp=F.reduce((a,f)=>a+f.p,0),falta=F.length
   r.append(bot(tel(f.t)?'b':'b go','Copiar mensaje',b=>copy(msgOf(f),b)),bot('b','Copiar enlace',b=>copy(linkOf(f.c),b)));
   const v=el('a','b','Ver cómo le llega');v.target='_blank';v.rel='noopener';v.href=linkOf(f.c);r.append(v,
    bot('b','Editar',()=>{$('#n').value=f.n;$('#p').value=f.p;$('#t').value=f.t||'';$('#alta').dataset.i=i;$('#altaT').textContent='Editar familia';$('#bAlta').textContent='Guardar';$('#n').focus()}),
-   bot('b','Quitar',b=>{if(b.dataset.s){F.splice(i,1);delete $('#alta').dataset.i;$('#bAlta').textContent='Agregar';$('#altaT').textContent='Agregar familia';salva()}else{b.dataset.s=1;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete b.dataset.s;b.textContent='Quitar'},3000)}}));
+   bot('b','Quitar',b=>{if(b.dataset.s){F.splice(i,1);delete $('#alta').dataset.i;$('#bAlta').textContent='Agregar';$('#altaT').textContent='Agregar familia';salva();$('#n').focus()}else{b.dataset.s=1;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete b.dataset.s;b.textContent='Quitar'},3000)}}));
   d.append(r);return d}))}
-$('#alta').onsubmit=e=>{e.preventDefault();const a=$('#alta'),n=$('#n').value.trim(),p=parseInt($('#p').value,10),m=$('#mal');m.textContent=!n?'Falta el nombre de la familia.':!(p>=1&&p<=12)?'Los pases van de 1 a 12.':n.length>60?'El nombre es muy largo: máximo 60 letras.':'';if(m.textContent)return;
+$('#alta').onsubmit=e=>{e.preventDefault();const a=$('#alta'),n=$('#n').value.trim(),p=parseInt($('#p').value,10),m=$('#mal');m.textContent=!n?'Falta el nombre de la familia.':!(p>=1&&p<=12)?'Los pases van de 1 a 12.':n.length>60?'El nombre es muy largo: máximo 60 letras.':'';$('#n').removeAttribute('aria-invalid');$('#p').removeAttribute('aria-invalid');if(m.textContent){const c=/pases/i.test(m.textContent)?$('#p'):$('#n');c.setAttribute('aria-invalid','true');c.setAttribute('aria-describedby','mal');c.focus();return}
  const d={n,p,t:$('#t').value.trim()};if(a.dataset.i!=null)Object.assign(F[a.dataset.i],d);else F.push({c:Pases.nuevoCodigo(n),enviado:false,...d});
  delete a.dataset.i;$('#altaT').textContent='Agregar familia';$('#bAlta').textContent='Agregar';a.reset();salva()};
 /* si se van a perder familias ya publicadas, avisa antes */

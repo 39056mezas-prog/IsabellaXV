@@ -2,7 +2,10 @@
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Robots-Tag", "value": "noindex, nofollow, noimageindex" },
-      { "key": "Referrer-Policy", "value": "no-referrer" }
-    ] }
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" }
+    ] },
+    { "source": "/(letras|papel|fotos)/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" } ] },
+    { "source": "/musica.mp3", "headers": [ { "key": "Cache-Control", "value": "public, max-age=604800" } ] }
   ]
 }
