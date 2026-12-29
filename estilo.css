@@ -354,3 +354,4 @@ html.quieto{scroll-behavior:auto}
 @media (max-width:340px){.letter{padding-inline:20px}h2{font-size:40px}.count{gap:6px}.prog li{grid-template-columns:5.2em 1fr;gap:10px}}
 
 @media (max-width:260px){.prog li{grid-template-columns:1fr}.prog b{text-align:left}.count{flex-wrap:wrap}h1{font-size:44px}h2{font-size:30px}body{font-size:18px}.letter{padding-inline:20px;width:calc(100% - 12px)}.letter p,.letter span,.btn{overflow-wrap:anywhere}.btn{padding-inline:.6em;letter-spacing:0}.choice.n{grid-template-columns:repeat(2,1fr)!important}.facts .date,.ticket .place,.fam span:not(.tag){font-size:21px}.tag{letter-spacing:.04em}.tag::before,.tag::after{display:none!important}.btn svg{display:none}.btn{font-size:17px}}
+@media (max-width:340px){.stamp{width:36px;height:45px;padding:4px}}
